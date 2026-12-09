@@ -1,61 +1,150 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A Birthday Surprise ❤️</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#80608f">
+  <title>My Little Adventure | 7 Tasks Challenge</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-
 <body>
+  <!-- User-provided background soundtrack; starts after the Enter button is clicked. -->
+  <audio id="backgroundMusic" src="assets/background-music.mp3" preload="auto" loop></audio>
+  <!-- INTRO: CSS butterflies fly continuously; no video file is required. -->
+  <section id="introScreen" class="intro-screen" aria-label="Welcome">
+    <div class="intro-sky" aria-hidden="true">
+      <span class="butterfly butterfly-a">🦋</span>
+      <span class="butterfly butterfly-b">🦋</span>
+      <span class="butterfly butterfly-c">🦋</span>
+      <span class="butterfly butterfly-d">🦋</span>
+      <span class="sparkle sparkle-a">✦</span>
+      <span class="sparkle sparkle-b">✧</span>
+      <span class="sparkle sparkle-c">✦</span>
+    </div>
+    <div class="intro-card">
+      <p class="eyebrow intro-eyebrow">A SPECIAL LITTLE SURPRISE</p>
+      <h1>A Little Adventure<br><em>Is Waiting...</em></h1>
+      <p class="intro-copy">A beautiful journey, made especially for you, my child.</p>
+      <div class="loading-track" aria-label="Loading animation"><span></span></div>
+      <p class="loading-caption">Getting your little adventure ready...</p>
+      <button id="enterButton" class="primary-button enter-button" type="button">
+        Enter My Adventure <span aria-hidden="true">♡</span>
+      </button>
+      <p class="made-with-love">Made with love, just for you ❤️</p>
+    </div>
+  </section>
 
-    <div class="stars" id="stars"></div>
-    <div class="balloons" id="balloons"></div>
-
-    <main class="birthday-card">
-
-        <div class="top-text">A SPECIAL DAY FOR SOMEONE SPECIAL</div>
-
-        <div class="cake">🎂</div>
-
-        <h1>Happy Birthday!</h1>
-
-        <h2>My Best Friend ❤️</h2>
-
-        <p class="message">
-            Some people make life beautiful
-            just by being in it.
-            You are one of those people.
-        </p>
-
-        <div class="gold-line"></div>
-
-        <p class="small-message">
-            Today is all about you. Keep smiling! ✨
-        </p>
-
-        <button id="surpriseBtn">
-            Open Your Surprise 💌
+  <!-- MAIN DASHBOARD -->
+  <main id="dashboardScreen" class="dashboard-screen" hidden>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="My Little Adventure home">✦ My Little Adventure</a>
+        <button id="musicButton" class="music-toggle" type="button" aria-pressed="false">
+          <span class="music-icon" aria-hidden="true">♫</span>
+          <span id="musicLabel">Music Off</span>
         </button>
+      </header>
 
-        <div id="surpriseMessage" class="hidden">
-            <h2>A little message for you ❤️</h2>
-            <p>
-                No matter how many years pass,
-                I hope you always find reasons to smile.
-                You deserve happiness, love and
-                beautiful memories.
-                Happy Birthday, my dear friend! ♾️
-            </p>
-            <div class="hearts">💛 💖 💛</div>
+      <section class="greeting-card" id="top">
+        <div class="greeting-ornament" aria-hidden="true">🌸　✧　🦋</div>
+        <p class="handwritten">Dear, My Child <span>♡</span></p>
+        <p>I know how courageous, brave and beautiful you are. I know you can do wonderful things, even when they seem difficult.</p>
+        <p>Every little effort makes you stronger. Believe in yourself, keep smiling and never stop shining.</p>
+        <p>This little journey is specially made for you. Enjoy every moment and keep spreading happiness.</p>
+        <h2>You are special. You are amazing. You are loved! ❤️</h2>
+      </section>
+
+      <section class="tasks-section" aria-labelledby="tasksHeading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR LITTLE MISSIONS</p>
+            <h2 id="tasksHeading">My Challenge Tasks <span aria-hidden="true">🎯</span></h2>
+          </div>
+          <span class="count-pill">6 Challenges</span>
         </div>
 
-        <div class="footer">MADE WITH LOVE ♡</div>
+        <div class="progress-card">
+          <div class="progress-copy"><span>Challenge progress</span><strong id="progressText">0 / 6 completed</strong></div>
+          <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+        </div>
+        <div id="mainTaskList" class="task-grid"></div>
+      </section>
 
-    </main>
+      <section class="bonus-section" aria-labelledby="bonusHeading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">A LITTLE EXTRA FUN</p>
+            <h2 id="bonusHeading">Bonus Tasks <span aria-hidden="true">🎁</span></h2>
+          </div>
+          <span class="count-pill">4 Extra Tasks</span>
+        </div>
 
-    <script src="script.js"></script>
+        <div id="bonusLocked" class="bonus-panel">
+          <div class="bonus-panel-heading">
+            <div class="puzzle-symbol" aria-hidden="true">🧩</div>
+            <div class="bonus-intro-text">
+              <h3>A Little Surprise Is Waiting!</h3>
+              <p>Complete the picture puzzle to unlock your four optional challenges.</p>
+            </div>
+            <button id="playPuzzleButton" class="primary-button puzzle-launch" type="button">Play Puzzle to Unlock <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="locked-task-grid">
+            <div class="locked-task"><span>🔒</span><strong>Good Morning Wishes</strong><small>Optional Task 1</small></div>
+            <div class="locked-task"><span>🔒</span><strong>Office Fun Game</strong><small>Optional Task 2</small></div>
+            <div class="locked-task"><span>🔒</span><strong>Chocolate for Arun Sir</strong><small>Optional Task 3</small></div>
+            <div class="locked-task"><span>🔒</span><strong>Genuine Compliments</strong><small>Optional Task 4</small></div>
+          </div>
+        </div>
 
+        <div id="bonusUnlocked" class="bonus-panel unlocked-panel" hidden>
+          <div class="unlocked-heading">
+            <span class="reward-icon" aria-hidden="true">🏆</span>
+            <div><h3>You've unlocked your bonus tasks!</h3><p>Choose one optional task and pick which main task it should replace.</p></div>
+          </div>
+          <label class="replace-label" for="replaceTarget">Replace this main task:</label>
+          <select id="replaceTarget" class="replace-select">
+            <option value="task-1">Task 1</option>
+            <option value="task-2">Task 2</option>
+            <option value="task-3">Task 3</option>
+            <option value="task-4">Task 4</option>
+            <option value="task-5">Task 5</option>
+            <option value="task-6">Task 6</option>
+          </select>
+          <div id="optionalTaskList" class="optional-task-grid"></div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <h2>Keep Shining, My Child! ✨</h2>
+        <p>Every little achievement is worth celebrating.</p>
+        <p>Made with endless love ❤️</p>
+        <small>Keep every challenge friendly, respectful and comfortable for everyone involved.</small>
+      </footer>
+    </div>
+  </main>
+
+  <!-- SLIDING PICTURE PUZZLE -->
+  <section id="puzzleScreen" class="puzzle-screen" hidden aria-labelledby="puzzleHeading">
+    <div class="puzzle-card">
+      <p class="eyebrow">YOUR SPECIAL GAME</p>
+      <h1 id="puzzleHeading">The Magical Picture Puzzle 🧩</h1>
+      <p class="puzzle-instructions">Tap a tile next to the empty space to move it. Put the picture back together to win!</p>
+      <div id="puzzleBoard" class="puzzle-board" aria-label="3 by 3 sliding picture puzzle"></div>
+      <p id="puzzleStatus" class="puzzle-status" aria-live="polite">Ready for your puzzle challenge?</p>
+      <div class="puzzle-actions">
+        <button id="shufflePuzzle" class="secondary-button" type="button">Shuffle Again</button>
+        <button id="backToTasks" class="secondary-button" type="button">← Back to Tasks</button>
+      </div>
+      <div id="puzzleWin" class="win-message" hidden>
+        <div class="trophy" aria-hidden="true">🏆</div>
+        <h2>You did it, my child!</h2>
+        <p>You solved the picture puzzle. Your four bonus tasks are now unlocked!</p>
+        <button id="unlockBonusButton" class="primary-button" type="button">See My Bonus Tasks 🎁</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
